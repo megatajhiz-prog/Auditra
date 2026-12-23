@@ -19,6 +19,7 @@ details{font-size:13px;line-height:1.8}summary{cursor:pointer;color:var(--pri);m
 .st{display:inline-block;padding:6px 14px;border-radius:999px;background:#E3EBF1;color:var(--mut);font-size:13px;margin:2px}.st.on{background:var(--pri);color:#fff}
 .tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}.tb th{color:var(--mut);font-weight:500}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kc{background:#E8F4F7;border-radius:12px;padding:14px}.kc b{display:block;font-size:20px;color:var(--pri);margin-top:4px}.kc span{font-size:12px;color:var(--mut)}h3{margin:8px 0 0;font-size:16px}.rowc{border:1px dashed #8FA3B1;border-radius:12px;padding:16px}h2{margin:0;font-size:24px}p{margin:0;line-height:1.9;color:var(--mut)}.msg{color:#14532D;font-weight:500}
 @media print{header,.nopr{display:none!important}}
+#v:fullscreen{max-width:none!important;padding:10px;background:var(--bg);overflow:auto}#v:fullscreen .card{border-radius:0}
 </style></head><body>
 <header><div class="bar"><img class="logo" src="/*LOGO*/" alt="Auditra"><nav id="nav"></nav><div class="tools"><select id="lg" aria-label="language"><option value="fa">فارسی</option><option value="en">English</option></select><select id="cl" aria-label="calendar"></select></div></div></header><main id="v"></main>
 <script>/*DATA*/
@@ -34,7 +35,7 @@ try{P=JSON.parse(localStorage.getItem("au_p")||"{}")}catch(e){P={}}
 const mp=a=>Object.fromEntries(a.map(x=>[x.id,x])),M={S:mp(D.S),T:mp(D.T),X:mp(D.X),R:mp(D.R),P:mp(D.P)},nm=o=>lang==="fa"?o.fa:o.en,t=k=>L[lang][k];
 const lb=s=>s.split("|")[lang==="fa"?0:1];
 function nav(){document.documentElement.lang=lang;document.documentElement.dir=t("dir");$("#lg").value=lang;$("#cl").innerHTML=["sm","gr"].map(c=>`<option value="${c}"${c===cal?" selected":""}>${t(c)}</option>`).join("");$("#nav").innerHTML=["bank","prof","model","map","bal","eco","calc","about"].map(k=>`<button class="${tab===k?"on":""}" data-a="tab" data-v="${k}">${t(k)}</button>`).join("")}
-function draw(){nav();$("#v").innerHTML=tab==="bank"?bank():tab==="prof"?prof():tab==="model"?model():tab==="map"?pmap():tab==="bal"?balTab():tab==="eco"?eco():tab==="calc"?calc():about();if(tab==="bank")fill();if(tab==="calc")cfill()}
+function draw(){nav();{const v=$("#v");if(v&&v.style)v.style.maxWidth=tab==="map"?"none":""}$("#v").innerHTML=tab==="bank"?bank():tab==="prof"?prof():tab==="model"?model():tab==="map"?pmap():tab==="bal"?balTab():tab==="eco"?eco():tab==="calc"?calc():about();if(tab==="bank")fill();if(tab==="calc")cfill()}
 function bank(){return `<input id="q" placeholder="${t("q")}" value="${esc(F.q)}" style="width:100%;max-width:420px"> <select id="fi"><option value="">${t("indAll")}</option>${D.I.map(i=>`<option value="${i.id}"${F.i===i.id?" selected":""}>${esc(nm(i))}</option>`).join("")}</select><div class="chips"><button class="chip${F.s?"":" on"}" data-a="sys" data-v="">${lang==="fa"?"همه":"All"}</button>${D.S.map(s=>`<button class="chip${F.s===s.id?" on":""}" data-a="sys" data-v="${s.id}">${esc(nm(s))}</button>`).join("")}</div><p id="n"></p><div class="grid" id="r"></div>`}
 function fill(){const q=F.q.toLowerCase(),rs=D.E.filter(r=>(!F.s||r.sys===F.s)&&(!F.i||r.ind.includes("ALL")||r.ind.includes(F.i))&&(!q||(r.fa+" "+r.en+" "+r.id).toLowerCase().includes(q)));const tg=(m,i)=>`<span class="t">${esc(m[i]?nm(m[i]):i)}</span>`;$("#n").textContent=rs.length+" "+t("cnt");
 $("#r").innerHTML=rs.map(r=>`<article class="c"><div class="h"><b>${esc(nm(r))}</b><span class="id">${r.id}</span></div><div class="m">${esc(nm(M.S[r.sys]))} · ${r.role.map(x=>esc(nm(M.R[x]))).join("، ")}</div><div><span class="t ok">${r.rv?t("rv"):t("dr")}</span></div>${r.in.length?`<div class="m">${t("in")}: ${r.in.map(x=>tg(M.T,x)).join("")}</div>`:""}${r.out.length||r.fl.length?`<div class="m">${t("out")}: ${r.out.map(x=>tg(M.T,x)).join("")}${r.fl.map(x=>tg(M.X,x)).join("")}</div>`:""}<details><summary>${t("pa")}</summary>${r.pa.map(p=>`<span class="t">${esc(nm(M.P[p]))} (${esc(M.P[p].u)})</span>`).join("")}<p>${esc(r.no)}</p></details></article>`).join("")}
@@ -76,4 +77,5 @@ document.addEventListener("input",e=>{if(e.target.id==="cq"){CS.q=e.target.value
 /*MODELUI*/
 /*PFD*/
 /*BAL*/
+/*EDITOR*/
 draw();</script></body></html>
